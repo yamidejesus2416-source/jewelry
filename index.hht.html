@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEWELRY</title>
+
+<style>
+    body { font-family: Arial; margin: 0; background: #f6f6f6; }
+
+    header { background: #111; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+
+    nav a { margin: 0 15px; color: white; font-weight: bold; cursor: pointer; text-decoration: none; }
+
+    .logo { width: 60px; margin-right: 10px; }
+
+    .page { display: none; padding: 20px; }
+    .active { display: block; }
+
+    /* Productos */
+    .productos-grid { 
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px; 
+    }
+
+    .producto { 
+        background: white; padding: 10px; border-radius: 8px; text-align: center;
+        box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        cursor: pointer;
+    }
+
+    .producto img { 
+        width: 100%; height: 150px; object-fit: cover; border-radius: 6px;
+    }
+
+    button { background: #111; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; }
+
+    /* Carrito */
+    #icono-carrito { display: none; font-size: 26px; cursor: pointer; position: relative; }
+    #contador-carrito { position: absolute; top: -8px; right: -10px; background: red; color: #fff; padding: 2px 6px; border-radius: 50%; }
+
+    /* Modal */
+    #modalCarrito { display: none; position: fixed; top: 0; left: 0; width:100%; height:100%; background: rgba(0,0,0,0.7); justify-content:center; align-items:center; }
+    #carritoContenido { background: white; padding: 20px; width: 90%; max-width: 350px; border-radius: 8px; }
+
+    .carrito-item { display:flex; gap:10px; margin-bottom:10px; }
+    .carrito-item img { width: 50px; height: 50px; border-radius:6px; }
+</style>
+
+</head>
+<body>
+
+<header>
+    <div style="display:flex; align-items:center;">
+        <img src="D:/robet222/logo.jpeg" class="logo">
+        <h1>JEWELRY</h1>
+    </div>
+
+    <nav>
+        <a onclick="mostrarPagina('inicio')">Inicio</a>
+        <a onclick="mostrarPagina('productos')">Productos</a>
+        <a onclick="mostrarPagina('contacto')">Contacto</a>
+        <a onclick="mostrarPagina('ubicacion')">Ubicación</a>
+    </nav>
+
+    <div id="icono-carrito" onclick="abrirModalCarrito()">
+        🛒 <span id="contador-carrito">0</span>
+    </div>
+</header>
+
+<!-- INICIO -->
+<section id="inicio" class="page active" style="text-align:center;">
+    <h1>JEWELRY</h1>
+    <h2 style="font-size: 24px; letter-spacing: 2px; margin-top: -10px; color:#444;">
+        Bienvenidos a Jewelry
+    </h2>
+
+    <!-- CARRUSEL -->
+    <div class="carrusel" style="
+        width:320px; height:320px; margin:20px auto; overflow:hidden;
+        border-radius:15px; box-shadow:0 0 10px rgba(0,0,0,0.3);
+    ">
+        <img id="slide" 
+             src="https://images.unsplash.com/photo-1588444650703-523f3b8b67a3?w=600"
+             style="width:100%; height:100%; object-fit:cover;">
+    </div>
+</section>
+
+<script>
+/* ---------------- CARRUSEL ---------------- */
+const imagenesCarrusel = [
+    "D:/robet222/carrucel/JOYA1.png",
+    "D:/robet222/anillos/9.jpg",
+    "D:/robet222/carrucel/joya2.png",
+    "D:/robet222/carrucel/joya4.png",
+    "D:/robet222/anillos/14.jpg"
+];
+
+let indexSlide = 0;
+
+setInterval(() => {
+    indexSlide = (indexSlide + 1) % imagenesCarrusel.length;
+    document.getElementById("slide").src = imagenesCarrusel[indexSlide];
+}, 3000);
+</script>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="page">
+    <h2>Productos</h2>
+
+    <div class="productos-grid">
+        <div class="producto" onclick="mostrarCategoria('anillos')">
+            <img src="D:/robet222/anillos/9.jpg"><h3>Anillos</h3>
+        </div>
+
+        <div class="producto" onclick="mostrarCategoria('dijes')">
+            <img src="D:/robet222/dijes/1.jpg"><h3>Dijes</h3>
+        </div>
+
+        <div class="producto" onclick="mostrarCategoria('collares')">
+            <img src="D:\robet222\collares\16.jpeg"><h3>Collares</h3>
+        </div>
+
+        <div class="producto" onclick="mostrarCategoria('cadenas')">
+            <img src="D:\robet222\cadenas\2.jpg"><h3>Cadenas</h3>
+        </div>
+
+        <div class="producto" onclick="mostrarCategoria('pulseras')">
+            <img src="D:\robet222\pulseras\1.jpg"><h3>Pulseras</h3>
+        </div>
+
+        <div class="producto" onclick="mostrarCategoria('aretes')">
+            <img src="D:\robet222\aretes\2.jpg"><h3>Aretes</h3>
+        </div>
+    </div>
+
+    <!-- Se llenan productos aquí -->
+    <div id="contenedor-productos-cat"></div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="page">
+    <h2>Contacto</h2>
+    <p>Contactanos por nuestras redes sociales 📱✨</p>
+
+    <div style="margin-top:20px; display:flex; justify-content:center; gap:30px;">
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/52XXXXXXXXXX" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+            style="width:50px; height:50px;">
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://instagram.com/tuusuario" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+            style="width:50px; height:50px;">
+        </a>
+
+    </div>
+</section>
+
+
+
+<!-- UBICACIÓN -->
+<section id="ubicacion" class="page">
+    <h2>Ubicación</h2>
+    <iframe src="https://www.google.com/maps?q=DISTRITO+JOYERO+LOCAL+4F,+GUADALAJARA&output=embed"
+    width="100%" height="350"></iframe>
+</section>
+
+<!-- MODAL CARRITO -->
+<div id="modalCarrito">
+    <div id="carritoContenido">
+        <h2>Carrito</h2>
+        <div id="listaCarrito"></div>
+        <h3 id="totalCarrito">Total: $0 MXN</h3>
+        <button onclick="imprimirTicket()">Imprimir Ticket</button>
+        <button onclick="cerrarModalCarrito()">Cerrar</button>
+    </div>
+</div>
+
+<script>
+/* -------- PRODUCTOS DEFINIDOS (puedes editar URLs e info) -------- */
+const productosData = {
+    anillos: [
+        { nombre:"Anillo 1", precio:350, img:"D:/robet222/anillos/1.jpg" },
+        { nombre:"Anillo 2", precio:400, img:"D:/robet222/anillos/2.jpg" },
+        { nombre:"Anillo 3", precio:450, img:"D:/robet222/anillos/3.jpg" },
+        { nombre:"Anillo 4", precio:400, img:"D:/robet222/anillos/4.jpg" },
+        { nombre:"Anillo 5", precio:400, img:"D:/robet222/anillos/5.jpg" },
+        { nombre:"Anillo 6", precio:400, img:"D:/robet222/anillos/6.jpg" },
+        { nombre:"Anillo 7", precio:400, img:"D:/robet222/anillos/7.jpg" },
+        { nombre:"Anillo 8", precio:400, img:"D:/robet222/anillos/8.jpg" },
+        { nombre:"Anillo 9", precio:400, img:"D:/robet222/anillos/9.jpg" },
+        { nombre:"Anillo 10", precio:400, img:"D:/robet222/anillos/10.jpg" },
+        { nombre:"Anillo 11", precio:400, img:"D:/robet222/anillos/11.jpg" },
+        { nombre:"Anillo 12", precio:400, img:"D:/robet222/anillos/12.jpg" },
+        { nombre:"Anillo 2", precio:400, img:"D:/robet222/anillos/13.jpg" }
+       
+    ],
+
+    dijes: [
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes1.jpg" },
+        { nombre:"Dije 2", precio:230, img:"D:/robet222/dijes/2.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/3.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/4.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/5.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/6.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/7.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/8.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/9.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/10.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/11.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/12.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/13.jpg" },
+        { nombre:"Dije 1", precio:200, img:"D:/robet222/dijes/14.jpg" }
+       
+    ],
+
+    collares: [
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/2.jpg" },
+        { nombre:"Collar 2", precio:320, img:"D:/robet222/collares/3.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/4.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/5.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/6.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/7.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/8.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/9.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/10.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/11.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/12.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/13.jpg" },
+        { nombre:"Collar 1", precio:300, img:"D:/robet222/collares/14.jpg" }
+       
+    ],
+
+    cadenas: [
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/1.png" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/2.jpg" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/3.jpg" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/4.jpg" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/5.jpg" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/6.jpg" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/7.jpg" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/8.jpg" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/9.jpg" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/10.jpg" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/11.jpg" },
+        { nombre:"Cadena 1", precio:250, img:"D:/robet222/cadenas/12.jpg" }
+       
+
+    ],
+
+    pulseras: [
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/DBM7911R01MR-3.png" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images (1).jfif" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images (1).png" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images (2).jfif" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images (3).jfif" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images (4).jfif" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images (5).jfif" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images (6).jfif" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images (7).jfif" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images (8).jfif" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images (9).jfif" },
+        { nombre:"Pulsera 1", precio:180, img:"D:/robet222/pulseras/images.jfif" }
+    ],
+
+    aretes: [
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/3.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/4.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/5.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/6.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D./robet222/aretes/7.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/8.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/9.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/10.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/11.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/12.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/13.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/14.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/15.jpg" },
+        { nombre:"Aretes 1", precio:150, img:"D:/robet222/aretes/16.jpg" }
+        
+    ]
+};
+
+let carrito = [];
+
+/* -------- CAMBIO DE PÁGINA -------- */
+function mostrarPagina(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    document.getElementById("icono-carrito").style.display = 
+        (id === "productos") ? "block" : "none";
+}
+
+/* -------- MOSTRAR PRODUCTOS POR CATEGORÍA -------- */
+function mostrarCategoria(cat){
+    const cont = document.getElementById("contenedor-productos-cat");
+
+    cont.innerHTML = `
+        <h2>${cat.toUpperCase()}</h2>
+        <div class="productos-grid" id="grid-cat"></div>
+    `;
+
+    const grid = document.getElementById("grid-cat");
+
+    productosData[cat].forEach(p => {
+        grid.innerHTML += `
+        <div class="producto">
+            <img src="${p.img}">
+            <h4>${p.nombre}</h4>
+            <p>$${p.precio} MXN</p>
+            <button onclick="agregarAlCarrito('${p.nombre}',${p.precio},'${p.img}')">Agregar</button>
+        </div>`;
+    });
+}
+
+/* -------- CARRITO -------- */
+function agregarAlCarrito(nombre, precio, img){
+    carrito.push({nombre, precio, img});
+    document.getElementById("contador-carrito").textContent = carrito.length;
+}
+
+function abrirModalCarrito(){
+    document.getElementById("modalCarrito").style.display = "flex";
+
+    let lista = "";
+    let total = 0;
+
+    carrito.forEach(item=>{
+        lista += `
+        <div class="carrito-item">
+            <img src="${item.img}">
+            <div>${item.nombre}<br>$${item.precio}</div>
+        </div>`;
+        total += item.precio;
+    });
+
+    document.getElementById("listaCarrito").innerHTML = lista;
+    document.getElementById("totalCarrito").innerHTML = "Total: $" + total;
+}
+
+function cerrarModalCarrito(){
+    document.getElementById("modalCarrito").style.display = "none";
+}
+
+function imprimirTicket(){
+    let txt = "---- TICKET ----\n";
+    carrito.forEach(i=> txt += `${i.nombre} - $${i.precio}\n`);
+    alert(txt);
+}
+</script>
+
+</body>
+</html>
